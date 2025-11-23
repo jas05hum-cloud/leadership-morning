@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Leadership Tip Generator</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f4f4f4;
+        font-family: Arial, sans-serif;
+    }
+
+    .card {
+        background: white;
+        padding: 40px;
+        width: 380px;
+        text-align: center;
+        border-radius: 16px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .card.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    button {
+        margin-top: 25px;
+        padding: 12px 24px;
+        border: none;
+        background: #0056b3;
+        color: white;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    button:hover {
+        background: #003f82;
+    }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+    <h2 id="tip">Press the button for a leadership tip.</h2>
+    <button onclick="newTip()">Get Tip</button>
+</div>
+
+<script>
+    const tips = [
+        "Leadership is influence, not authority.",
+        "Calm is contagious; so is panic. Choose calm.",
+        "Your standard becomes your team’s ceiling.",
+        "People watch what you tolerate, not what you say.",
+        "Clarity is kindness — be clear, not clever.",
+        "Discipline is choosing what you want most over what you want now.",
+        "Trust is built in small moments, not big speeches.",
+        "A leader’s job is to create conditions for others to win.",
+        "You can’t pour from an empty cup — protect your bandwidth.",
+        "Slow is smooth, smooth is fast.",
+        "Good leaders take blame and give credit.",
+        "Consistency beats intensity every time.",
+        "Courage is doing the right thing when nobody’s watching.",
+        "Ask more questions than you give answers.",
+        "Your presence is more powerful than your position.",
+        "Fix the process, not the people.",
+        "If everything is a priority, nothing is.",
+        "Listen to understand, not to reply.",
+        "Great leaders build leaders, not followers.",
+        "Leadership starts with how you lead yourself."
+    ];
+
+    const card = document.getElementById("card");
+    const tipText = document.getElementById("tip");
+
+    function newTip() {
+        const random = Math.floor(Math.random() * tips.length);
+        tipText.style.opacity = 0;
+
+        setTimeout(() => {
+            tipText.textContent = tips[random];
+            tipText.style.opacity = 1;
+            card.classList.add("show");
+        }, 200);
+    }
+
+    // show initial animation
+    window.onload = () => card.classList.add("show");
+</script>
+
+</body>
+</html>
